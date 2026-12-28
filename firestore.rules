@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    function isSeat(s) { return s in ['fadel', 'khalefa', 'mousl', 'amer', 'howard']; }
+    function isSeat(s) { return s in ['fadel', 'khalefa', 'mousl', 'amer', 'hosary']; }
     // The seat this device has unlocked. Fails (so access is denied) if there is none.
     function mySeat() { return get(/databases/$(database)/documents/devices/$(request.auth.uid)).data.seat; }
 
