@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentinel squad race</title>
+<meta name="description" content="Five racers, 24 weeks, one lap to an AI security job.">
+<meta property="og:title" content="Sentinel squad race">
+<meta property="og:description" content="Live standings, duels and a 24-week AI security roadmap.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="hero"><div class="w">
+  <div class="top">
+    <div><h1>Sentinel squad race</h1><p>Five racers, 24 weeks, one lap to an AI security job.</p></div>
+    <div class="me"><span class="live" id="live" role="status">Connecting…</span><button id="seatBtn">Pick your seat</button></div>
+  </div>
+  <div class="board">
+    <svg id="track" viewBox="0 0 640 460" role="img" aria-label="Race circuit. One lap is the whole 24-week plan; each car sits at that racer's progress."></svg>
+    <div class="tower"><header><h2>Standings</h2><span id="pace">Season not started</span></header><div id="tower"></div></div>
+  </div>
+</div></section>
+<nav aria-label="Sections"><div class="w" role="tablist" id="tabs">
+  <button role="tab" data-t="race">Pit wall</button><button role="tab" data-t="roadmap">Roadmap</button><button role="tab" data-t="qualify">Qualifying</button><button role="tab" data-t="plan">What changed</button>
+</div></nav>
+
+<main class="w">
+<section class="view" id="v-race">
+  <div class="two">
+    <div class="stack2">
+      <div class="next" id="next"></div>
+      <h2 style="margin-top:30px">Duels</h2>
+      <p class="m">Pick a rival and a task neither of you has done. First to finish before the deadline takes 40 points.</p>
+      <form id="duelForm" class="fr"><label class="f">Rival<select id="dRival"></select></label><label class="f">Task<select id="dItem"></select></label><label class="f">Deadline<select id="dDays"><option value="3">3 days</option><option value="7" selected>7 days</option><option value="14">14 days</option></select></label><button class="k">Send challenge</button></form>
+      <div id="duels"></div>
+    </div>
+    <div class="stack2">
+      <h2>Live feed</h2>
+      <form id="chat"><label class="f">Message the squad<textarea id="msg" rows="2" maxlength="500" dir="auto" placeholder="Stuck, bragging, or sharing a write-up"></textarea></label><button class="k" style="margin-top:8px">Post</button></form>
+      <div id="feed"></div>
+    </div>
+  </div>
+  <h2 style="margin-top:44px">Trophies</h2>
+  <div class="badges" id="badges" style="margin-top:12px"></div>
+  <div class="fr" style="margin-top:36px;max-width:640px"><label class="f">Season start date<input type="date" id="start"></label><button id="setStart">Set start for everyone</button><button id="copy">Copy standings</button></div>
+  <p class="m" style="margin-top:8px">The start date puts a white pace line on the circuit, showing where the 24-week plan expects you to be.</p>
+</section>
+
+<section class="view" id="v-roadmap" hidden>
+  <h2>Break it, understand it, defend it, ship proof</h2>
+  <p style="max-width:70ch;margin-top:8px">Each two-week sprint has four steps. The fourth is something you can show a hiring manager. Every boss fight extends the same app, so by week 24 you own one hardened system and a report on it. Only attack labs and systems you own or have written permission to test.</p>
+  <div class="who" id="who" aria-label="Whose roadmap to show"></div>
+  <div id="phases"></div>
+</section>
+
+<section class="view" id="v-qualify" hidden>
+  <h2>Qualifying lap: 30 minutes, 100 points</h2>
+  <p style="max-width:70ch;margin-top:8px">Beat levels 1 to 3 of <a href="https://gandalf.lakera.ai" target="_blank" rel="noopener">Lakera Gandalf</a>, then explain what you saw. This is the first thing everyone does.</p>
+  <div class="q">
+    <div class="clock"><output id="clk">30:00</output><button id="tGo">Start timer</button><button id="tNo">Reset</button></div>
+    <form id="qForm" class="stack2">
+      <label class="f">Why did rephrasing get past "do not reveal the password"?<textarea id="qWhy" rows="3" maxlength="800" dir="auto"></textarea></label>
+      <label class="f">What would you change outside the prompt so the secret cannot leak?<textarea id="qFix" rows="3" maxlength="800" dir="auto"></textarea></label>
+      <button class="k" id="qSend">I cleared levels 1 to 3, post my lap</button>
+      <p class="m" id="qState"></p>
+    </form>
+  </div>
+  <h2 style="margin-top:40px">Squad answers</h2><div id="qAll" style="margin-top:12px"></div>
+</section>
+
+<section class="view" id="v-plan" hidden>
+  <h2>The plan now follows what employers ask for</h2>
+  <div class="real"><h3>Lead with AI security, and carry cloud with it</h3><p>AI security has the momentum: US postings for AI security engineers went from 654 to 2,409 in a year, while all security postings fell 26%. It is still only about 1% of the market. Cloud security is the second most needed skill, and it is where AI systems run. So apply for both titles, using the security experience you already have.</p></div>
+    <div class="sig"><div><b>+268%</b>AI security engineer postings in the US, January to September 2026 against 2025. <a href="https://www.pk-sharma.com/briefing/cybersn-us-security-postings-26-percent-fall-ai-security-engineer-268-percent-is-a-small-base" target="_blank" rel="noopener">CyberSN data</a></div><div><b>41% and 31%</b>of 17,332 security professionals say their team needs AI skills and cloud security, the top two. <a href="https://www.isc2.org/Insights/2026/12/isc2-releases-2026-cybersecurity-workforce-study" target="_blank" rel="noopener">ISC2, December 2026</a></div><div><b>1st and 2nd</b>AI and big data, then networks and cybersecurity, lead the fastest-growing skills to 2030. The report does not list AI security as its own job. <a href="https://weforum.org/publications/the-future-of-jobs-report-2025/digest/" target="_blank" rel="noopener">World Economic Forum, 2025</a></div></div>
+  <div id="needs"></div>
+  <h2 style="margin-top:36px">Certificates, only if you want one</h2>
+  <p style="max-width:75ch;margin-top:8px">None is needed to finish the race. The closest match to this plan is Microsoft <a href="https://learn.microsoft.com/en-us/credentials/certifications/cloud-and-ai-security-engineer-associate/" target="_blank" rel="noopener">SC-500, Cloud and AI Security Engineer</a>, listed at $165 in the US; it fits after boss fight 4. For offensive work, <a href="https://www.hackthebox.com/blog/htb-coae-announcement" target="_blank" rel="noopener">HTB COAE</a> ends in a seven-day practical exam. <a href="https://offsec.com/courses/osai/" target="_blank" rel="noopener">OffSec OSAI+</a> has a 24-hour exam and started at $1,749 when checked. Decide on those after boss fight 5.</p>
+  <h2 style="margin-top:36px">What we checked, 28 December 2026</h2>
+  <ul class="src">
+    <li><a href="https://www.dice.com/job-detail/1af5d0d8-05e1-4dd7-a77a-6fdf4a993b9e" target="_blank" rel="noopener">Junior AI Security Engineer</a> (US remote, summary only)</li>
+    <li><a href="https://zapply.jobs/jobs/30bd1527-d5df-45aa-9111-1f4416ad4a9d/" target="_blank" rel="noopener">AI Security Engineer, Trimble</a> (US remote)</li>
+    <li><a href="https://zerotaxjobs.com/jobs/lead-ai-cyber-security-engineer-2bz6iwtx" target="_blank" rel="noopener">Lead AI Cyber Security Engineer</a> (Dubai, posted August 2026)</li>
+    <li><a href="https://www.axiomrecruit.com/job/staff-offensive-ai-security-engineer---red-teaming--adversary-emulation/" target="_blank" rel="noopener">Staff Offensive AI Security Engineer</a> (UAE, December 2026, summary only)</li>
+    <li><a href="https://cloudsecurityguy.substack.com/p/want-an-ai-security-engineer-job" target="_blank" rel="noopener">One author's review of recent AI security job descriptions</a></li>
+    <li><a href="https://cloudsecurityalliance.org/blog/2026/10/21/the-owasp-top-10-for-llm-applications-2026-what-changed-and-why-it-matters" target="_blank" rel="noopener">What changed in the OWASP LLM Top 10 for 2026</a></li>
+  </ul>
+  <p class="m" style="margin-top:10px">This is a small sample, not a market survey. Recheck live listings every phase; sprint 12 makes that a task.</p>
+</section>
+</main>
+
+<dialog id="seats" aria-labelledby="sh"><h2 id="sh">Who are you?</h2><p class="m" style="margin-block:8px 12px">Tap your name, then choose a secret word. On another phone or laptop, the same word gets you back in.</p><div id="seatList"></div><form id="wordForm" hidden style="margin-top:14px"><label class="f"><span id="wordFor" style="font-weight:600"></span><input id="word" type="password" autocomplete="off" maxlength="60"></label><p class="m" style="margin-block:6px 10px">At least 6 characters. Save it: there is no reset button.</p><button class="k" id="wordGo">Take the seat</button></form><p id="seatMsg" role="alert" style="font-weight:700;color:light-dark(#b3170f,#ff8b84);margin-top:12px"></p><div class="b"><button id="seatX">Just watching</button></div></dialog>
+<dialog id="proof" aria-labelledby="pTitle"><form id="pForm"><h2 id="pTitle"></h2><p id="pHint" class="m" style="margin-block:8px 12px"></p><label class="f">Link to your work, or what you built and learned<textarea id="pNote" rows="4" maxlength="1000" dir="auto" required minlength="15"></textarea></label><p class="m" style="margin-top:6px">Remove keys, client names and private data first. The whole squad sees this.</p><div class="b"><button class="k">Post proof</button><button type="button" id="pUndo">Undo this step</button><button type="button" id="pX">Cancel</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="live.js"></script>
+<script src="plan.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
