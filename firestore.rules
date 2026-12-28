@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isSeat(s) { return s in ['fadel', 'khalefa', 'mousl', 'amer', 'howard']; }
+    // The seat this device has unlocked. Fails (so access is denied) if there is none.
+    function mySeat() { return get(/databases/$(database)/documents/devices/$(request.auth.uid)).data.seat; }
+
+    // Hashed secret words. The first person to take a seat sets it. Nobody can read or change it from the page.
+    match /pins/{s} {
+      allow create: if signedIn() && isSeat(s)
+        && request.resource.data.keys().hasOnly(['pin'])
+        && request.resource.data.pin is string && request.resource.data.pin.size() == 64;
+    }
+    match /devices/{uid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && isSeat(request.resource.data.seat)
+        && request.resource.data.pin == getAfter(/databases/$(database)/documents/pins/$(request.resource.data.seat)).data.pin;
+    }
+    match /seats/{s} {
+      allow read: if true;
+      allow create, update: if signedIn()
+        && getAfter(/databases/$(database)/documents/devices/$(request.auth.uid)).data.seat == s
+        && request.resource.data.keys().hasOnly(['taken']);
+    }
+    match /players/{s} {
+      allow read: if true;
+      allow create, update: if signedIn() && mySeat() == s;
+    }
+    match /checks/{id} {
+      allow read: if true;
+      allow create, update: if signedIn() && request.resource.data.by == mySeat() && id.split('~')[0] != mySeat();
+      allow delete: if signedIn() && resource.data.by == mySeat();
+    }
+    match /feed/{id} {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.who == mySeat();
+      allow update: if signedIn() && (
+        (resource.data.who == mySeat() && request.resource.data.who == mySeat())
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cheers'])
+            && request.resource.data.cheers.diff(resource.data.get('cheers', {})).affectedKeys().hasOnly([mySeat()])));
+      allow delete: if signedIn() && (resource.data.who == mySeat()
+        || (resource.data.type == 'duel' && resource.data.to == mySeat()));
+    }
+    match /duels/{id} {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.from == mySeat() && request.resource.data.to != mySeat() && isSeat(request.resource.data.to);
+      allow delete: if signedIn() && (resource.data.from == mySeat() || resource.data.to == mySeat());
+    }
+    match /settings/season {
+      allow read: if true;
+      allow create, update: if signedIn() && isSeat(mySeat()) && request.resource.data.keys().hasOnly(['start']);
+    }
+  }
+}
